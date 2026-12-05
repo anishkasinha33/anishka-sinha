@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DeFi Liquidity Risk Monitor · Anishka Sinha</title>
+<meta name="description" content="A single, comparable liquidity-risk score for DeFi protocols — built from raw on-chain data alone." />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Dancing+Script:wght@500;600&family=Archivo:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/styles.css" />
+<script>
+  /* Intro loader plays once per visit (skipped for reduced-motion users) */
+  try {
+    if (!sessionStorage.getItem("seenIntro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro");
+      sessionStorage.setItem("seenIntro", "1");
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="case-hero">
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="Anishka Sinha, home">Anishka Sinha<span>.</span></a>
+    <span class="topbar__status"><i></i>Business &amp; Data Analyst · Mumbai · <b>open to roles</b></span>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/about.html">About me</a>
+      <a href="/#skills">Skills</a>
+      <a href="/work.html" aria-current="page">Projects</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="back fade-in" style="--delay:.1s" href="/work.html"><span>←</span> All projects</a>
+    <p class="eyebrow fade-in" style="--delay:.2s;margin-top:28px;color:var(--ink)">Risk analytics · Time series</p>
+    <h1><span class="line"><span style="--i:0">DeFi Liquidity <em class="script" style="--i:0">Risk</em> Monitor</span></span></h1>
+    <p class="lead fade-in" style="--delay:.7s">A single, comparable liquidity-risk score for DeFi protocols — built from raw on-chain data alone.</p>
+    <dl class="meta fade-in" style="--delay:.9s"><div><dt>Type</dt><dd>Risk analytics</dd></div><div><dt>Tools</dt><dd>Python · SQL · Excel</dd></div><div><dt>Data</dt><dd>DeFiLlama API, ~9,800 daily records</dd></div></dl>
+  </div>
+</header>
+
+<main>
+<div class="case-body">
+  <div class="wrap">
+    <section class="case-section">
+      <h2 class="reveal"><i>01</i>Problem</h2>
+      <div class="reveal" style="--d:1"><p class="big">DeFi protocols differ hugely in how stable their liquidity is and how exposed they are to sudden mass withdrawals — a proxy for exploits, bank runs and confidence shocks. But there's no standard way to compare them. Can one be built from raw data, end to end?</p></div>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>02</i>Approach</h2>
+      <ol class="steps" data-stagger><li><span><strong>Ingested</strong> full daily Total Value Locked (TVL) histories for four protocols straight from the public DeFiLlama API — no pre-packaged datasets — keeping raw pulls immutable.</span></li><li><span><strong>Cleaned</strong> ~9,800 records in pandas: epoch timestamps to datetimes, one structural null imputed rather than dropped, duplicates removed.</span></li><li><span><strong>Switched to day-over-day % change</strong> so protocols of very different sizes compare fairly — absolute TVL is dominated by size.</span></li><li><span><strong>Scored</strong> rolling volatility and large-withdrawal frequency, combined into a min-max normalised composite index, presented in a slicer-driven Excel dashboard.</span></li></ol>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>03</i>From the code</h2>
+      <div class="reveal" style="--d:1">
+        <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>defiriskmonitor_analysis.sql</span></div>
+        <pre class="code"><code><span class="c">-- How jumpy is liquidity? High STDDEV = unstable</span>
+<span class="k">SELECT STDDEV</span>(day_over_day_change_pct) <span class="k">AS</span> volatility
+<span class="k">FROM</span> tvl_history_sushiswap;
+
+<span class="c">-- Large withdrawal days: TVL fell more than 5% in a day</span>
+<span class="k">SELECT COUNT</span>(*) <span class="k">AS</span> large_withdrawal_days
+<span class="k">FROM</span> tvl_history_sushiswap
+<span class="k">WHERE</span> day_over_day_change_pct &lt; -5;</code></pre>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>04</i>Business impact</h2>
+      <div>
+        <div class="kpis" data-stagger><div class="kpi"><b>7.0%</b><span>of days with a 5%+ TVL drop at SushiSwap</span></div><div class="kpi"><b>3.3%</b><span>the same measure for Curve</span></div><div class="kpi"><b>~9,800</b><span>daily records analysed</span></div></div>
+        <figure class="chart-box reveal"><svg viewBox="0 0 560 100" role="img" aria-label="Bar chart" class="anim"><text x="0" y="27" font-size="13" fill="#5E5A55" font-family="Archivo, sans-serif">SushiSwap</text><rect class="grow-x" style="--b:0" x="120" y="12" width="323.8" height="24" rx="2" fill="#F5B8C8" stroke="#1C1B1A"/><text class="pop" style="--b:0" x="453.8" y="29" font-size="15" fill="#1C1B1A" font-family="Anton, sans-serif">7%</text><text x="0" y="73" font-size="13" fill="#5E5A55" font-family="Archivo, sans-serif">Curve</text><rect class="grow-x" style="--b:1" x="120" y="58" width="152.6" height="24" rx="2" fill="#F5B8C8" stroke="#1C1B1A"/><text class="pop" style="--b:1" x="282.6" y="75" font-size="15" fill="#1C1B1A" font-family="Anton, sans-serif">3.3%</text></svg><figcaption>Share of days with a TVL drop greater than 5%, across each protocol's full history.</figcaption></figure>
+        <ul class="impact-list reveal"><li><strong>SushiSwap</strong> had the most frequent large withdrawals: 5%+ daily drops on <strong>7.0% of days</strong>, vs Curve's 3.3%.</li><li>The index is <strong>protocol-agnostic</strong>: any protocol with a TVL history can be scored without changing the pipeline.</li><li>Results are framed as <strong>relative rankings</strong>, not absolute risk probabilities — the −5% threshold is a tunable parameter, and that's stated up front.</li></ul>
+        <div class="case-links reveal">
+          <a class="pill pill--blush" href="https://github.com/anishkasinha33/defi-liquidity-risk-monitor" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
+          <a class="pill" href="/contact.html">Discuss this project <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav class="next" aria-label="More projects">
+  <a href="/work/hdfc.html"><small>← Previous</small><strong>HDFC Bank Valuation</strong></a>
+  <a href="/work/blinkit.html"><small>Next →</small><strong>Blinkit Tier-2/3 Expansion</strong></a>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Anishka Sinha · Mumbai, India · <a href="https://wa.me/918779760213" target="_blank" rel="noopener">+91 87797 60213</a></span>
+    <nav aria-label="Social">
+      <a href="https://linkedin.com/in/anishka-sinha-b93b08320" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/anishkasinha33" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:anishkasinha50432@gmail.com">Email</a>
+      <a href="/resume.pdf" download>Resume</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

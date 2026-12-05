@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HDFC Bank Valuation · Anishka Sinha</title>
+<meta name="description" content="What is India's largest private bank worth — and did its landmark 2023 merger actually help shareholders?" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Dancing+Script:wght@500;600&family=Archivo:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/styles.css" />
+<script>
+  /* Intro loader plays once per visit (skipped for reduced-motion users) */
+  try {
+    if (!sessionStorage.getItem("seenIntro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro");
+      sessionStorage.setItem("seenIntro", "1");
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="case-hero">
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="Anishka Sinha, home">Anishka Sinha<span>.</span></a>
+    <span class="topbar__status"><i></i>Business &amp; Data Analyst · Mumbai · <b>open to roles</b></span>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/about.html">About me</a>
+      <a href="/#skills">Skills</a>
+      <a href="/work.html" aria-current="page">Projects</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="back fade-in" style="--delay:.1s" href="/work.html"><span>←</span> All projects</a>
+    <p class="eyebrow fade-in" style="--delay:.2s;margin-top:28px;color:var(--ink)">Equity research · Valuation</p>
+    <h1><span class="line"><span style="--i:0">HDFC Bank <em class="script" style="--i:0">Valuation</em></span></span></h1>
+    <p class="lead fade-in" style="--delay:.7s">What is India's largest private bank worth — and did its landmark 2023 merger actually help shareholders?</p>
+    <dl class="meta fade-in" style="--delay:.9s"><div><dt>Type</dt><dd>Valuation &amp; M&amp;A</dd></div><div><dt>Tools</dt><dd>Python · PostgreSQL · Power BI</dd></div><div><dt>Data</dt><dd>yfinance market data, FY2023 financials</dd></div></dl>
+  </div>
+</header>
+
+<main>
+<div class="case-body">
+  <div class="wrap">
+    <section class="case-section">
+      <h2 class="reveal"><i>01</i>Problem</h2>
+      <div class="reveal" style="--d:1"><p class="big">What is HDFC Bank worth on fundamentals, and was its 2023 amalgamation with HDFC Ltd. — the largest transaction in Indian banking history — accretive or dilutive to existing shareholders?</p></div>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>02</i>Approach</h2>
+      <ol class="steps" data-stagger><li><span><strong>Pulled</strong> market data and fundamentals for HDFC, ICICI, Axis and Kotak with yfinance; transposed, typed and audited them in pandas.</span></li><li><span><strong>Valued</strong> the bank three ways — P/E and P/B trading comps against three peers plus a two-stage Dividend Discount Model.</span></li><li><span><strong>Wrote the maths in SQL</strong>, not a spreadsheet: CTEs, window functions and <code>generate_series()</code> for cash-flow projection, so every number is queryable and auditable.</span></li><li><span><strong>Rebuilt the merger pro forma</strong> at the real 42:25 exchange ratio and surfaced it all in a 9-visual Power BI dashboard connected live to PostgreSQL.</span></li></ol>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>03</i>From the code</h2>
+      <div class="reveal" style="--d:1">
+        <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>hdfc_sql_analysis_code.sql</span></div>
+        <pre class="code"><code><span class="c">-- Stage 1 of the DDM: project dividends 5 years at 10% growth,</span>
+<span class="c">-- then discount each back to today at a 12% cost of equity</span>
+<span class="k">CREATE TABLE</span> hdfc_projected_dividends <span class="k">AS</span>
+<span class="k">SELECT</span> gs.year_num,
+  (<span class="k">SELECT</span> current_dividend_per_share <span class="k">FROM</span> hdfc_dividend_base)
+    * <span class="k">POWER</span>(1.10, gs.year_num) <span class="k">AS</span> dividend_in_year
+<span class="k">FROM</span> <span class="k">generate_series</span>(1, 5) <span class="k">AS</span> gs(year_num);
+
+<span class="k">SELECT</span> year_num, dividend_in_year,
+  dividend_in_year / <span class="k">POWER</span>(1.12, year_num) <span class="k">AS</span> pv_of_dividend
+<span class="k">FROM</span> hdfc_projected_dividends;</code></pre>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>04</i>Business impact</h2>
+      <div>
+        <div class="kpis" data-stagger><div class="kpi"><b>₹771–839</b><span>implied price from peer multiples</span></div><div class="kpi"><b>6–15%</b><span>above the ₹729 market price</span></div><div class="kpi"><b>−1.16%</b><span>merger EPS impact, standalone basis</span></div></div>
+        <figure class="chart-box reveal"><svg viewBox="0 0 560 192" role="img" aria-label="Bar chart" class="anim"><text x="0" y="27" font-size="13" fill="#5E5A55" font-family="Archivo, sans-serif">P/B comps</text><rect class="grow-x" style="--b:0" x="120" y="12" width="344.9" height="24" rx="2" fill="#F5B8C8" stroke="#1C1B1A"/><text class="pop" style="--b:0" x="474.9" y="29" font-size="15" fill="#1C1B1A" font-family="Anton, sans-serif">₹839</text><text x="0" y="73" font-size="13" fill="#5E5A55" font-family="Archivo, sans-serif">P/E comps</text><rect class="grow-x" style="--b:1" x="120" y="58" width="317.0" height="24" rx="2" fill="#F5B8C8" stroke="#1C1B1A"/><text class="pop" style="--b:1" x="447.0" y="75" font-size="15" fill="#1C1B1A" font-family="Anton, sans-serif">₹771</text><text x="0" y="119" font-size="13" fill="#5E5A55" font-family="Archivo, sans-serif">Market</text><rect class="grow-x" style="--b:2" x="120" y="104" width="299.7" height="24" rx="2" fill="#1C1B1A" stroke="#1C1B1A"/><text class="pop" style="--b:2" x="429.7" y="121" font-size="15" fill="#1C1B1A" font-family="Anton, sans-serif">₹729</text><text x="0" y="165" font-size="13" fill="#5E5A55" font-family="Archivo, sans-serif">Dividend model</text><rect class="grow-x" style="--b:3" x="120" y="150" width="97.4" height="24" rx="2" fill="#F5B8C8" stroke="#1C1B1A"/><text class="pop" style="--b:3" x="227.4" y="167" font-size="15" fill="#1C1B1A" font-family="Anton, sans-serif">₹237</text></svg><figcaption>Implied value per share (₹) by method vs the ₹729 market price (Sep 2026 data).</figcaption></figure>
+        <ul class="impact-list reveal"><li>Peer multiples imply <strong>₹771–839 per share, 6–15% above</strong> the ₹729 market price.</li><li>The dividend model gives just <strong>₹237</strong> — flagged, not hidden: a bank paying out under 2% of earnings is badly served by a dividend-only view.</li><li>On a like-for-like standalone basis the merger was <strong>marginally EPS-dilutive (−1.16%)</strong>: the 55% jump in share count outpaced the added earnings.</li><li>That standalone-vs-consolidated divergence is itself the key finding — methodology matters more than a single headline number.</li></ul>
+        <div class="case-links reveal">
+          <a class="pill pill--blush" href="https://github.com/anishkasinha33/hdfc_bank_valuation_analysis" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
+          <a class="pill" href="/contact.html">Discuss this project <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav class="next" aria-label="More projects">
+  <a href="/work/blinkit.html"><small>← Previous</small><strong>Blinkit Tier-2/3 Expansion</strong></a>
+  <a href="/work/defi.html"><small>Next →</small><strong>DeFi Liquidity Risk Monitor</strong></a>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Anishka Sinha · Mumbai, India · <a href="https://wa.me/918779760213" target="_blank" rel="noopener">+91 87797 60213</a></span>
+    <nav aria-label="Social">
+      <a href="https://linkedin.com/in/anishka-sinha-b93b08320" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/anishkasinha33" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:anishkasinha50432@gmail.com">Email</a>
+      <a href="/resume.pdf" download>Resume</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

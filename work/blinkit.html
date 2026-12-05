@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blinkit Tier-2/3 Expansion · Anishka Sinha</title>
+<meta name="description" content="Should Blinkit take its quick-commerce dark-store model beyond the metros — and if so, how?" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Dancing+Script:wght@500;600&family=Archivo:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/styles.css" />
+<script>
+  /* Intro loader plays once per visit (skipped for reduced-motion users) */
+  try {
+    if (!sessionStorage.getItem("seenIntro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro");
+      sessionStorage.setItem("seenIntro", "1");
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="case-hero">
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="Anishka Sinha, home">Anishka Sinha<span>.</span></a>
+    <span class="topbar__status"><i></i>Business &amp; Data Analyst · Mumbai · <b>open to roles</b></span>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/about.html">About me</a>
+      <a href="/#skills">Skills</a>
+      <a href="/work.html" aria-current="page">Projects</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="back fade-in" style="--delay:.1s" href="/work.html"><span>←</span> All projects</a>
+    <p class="eyebrow fade-in" style="--delay:.2s;margin-top:28px;color:var(--ink)">Market entry · Unit economics</p>
+    <h1><span class="line"><span style="--i:0">Blinkit Tier-2/3 <em class="script" style="--i:0">Expansion</em></span></span></h1>
+    <p class="lead fade-in" style="--delay:.7s">Should Blinkit take its quick-commerce dark-store model beyond the metros — and if so, how?</p>
+    <dl class="meta fade-in" style="--delay:.9s"><div><dt>Type</dt><dd>Market-entry strategy</dd></div><div><dt>Tools</dt><dd>Python · PostgreSQL · Power BI</dd></div><div><dt>Data</dt><dd>Public filings + simulated stores</dd></div></dl>
+  </div>
+</header>
+
+<main>
+<div class="case-body">
+  <div class="wrap">
+    <section class="case-section">
+      <h2 class="reveal"><i>01</i>Problem</h2>
+      <div class="reveal" style="--d:1"><p class="big">Blinkit built its category lead almost entirely on metro-city density. Is the Tier-2/3 quick-commerce opportunity large enough, and are the unit economics sound enough, to justify expanding there — and under what operating model?</p></div>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>02</i>Approach</h2>
+      <ol class="steps" data-stagger><li><span><strong>Benchmarked</strong> real financials for Eternal, Swiggy, DMart and Nykaa (FY2018–26) from screener.in, cleaned in pandas: operating-profit turnaround, YoY growth and leverage.</span></li><li><span><strong>Simulated</strong> five dark stores across three city tiers in PostgreSQL to model order value, contribution margin, break-even volume and rider drops per hour.</span></li><li><span><strong>Sized</strong> the Tier-2/3 market bottom-up (TAM/SAM/SOM) under conservative, base and optimistic scenarios, bridged against store-level economics.</span></li><li><span><strong>Visualised</strong> everything in an interactive Power BI dashboard and wrote it up as a consulting-style memo: situation, complication, question, answer.</span></li></ol>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>03</i>From the code</h2>
+      <div class="reveal" style="--d:1">
+        <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>final_analysis_blinkit.sql</span></div>
+        <pre class="code"><code><span class="c">-- Break-even orders/day: how many orders a store needs just to cover rent</span>
+<span class="k">SELECT</span> s.store_id, c.city_name, c.tier, s.monthly_rent,
+  <span class="k">ROUND</span>(<span class="k">AVG</span>(o.order_value - o.cogs - o.delivery_fee_charged), 2)
+      <span class="k">AS</span> avg_contribution_per_order,
+  <span class="k">ROUND</span>(s.monthly_rent / <span class="k">NULLIF</span>(<span class="k">AVG</span>(o.order_value - o.cogs
+      - o.delivery_fee_charged), 0) / 30, 1) <span class="k">AS</span> breakeven_orders_per_day
+<span class="k">FROM</span> dark_stores s
+<span class="k">JOIN</span> cities c <span class="k">ON</span> s.city_id = c.city_id
+<span class="k">JOIN</span> orders o <span class="k">ON</span> o.store_id = s.store_id
+<span class="k">GROUP BY</span> s.store_id, c.city_name, c.tier, s.monthly_rent;</code></pre>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="reveal"><i>04</i>Business impact</h2>
+      <div>
+        <div class="kpis" data-stagger><div class="kpi"><b>₹35 vs ₹100</b><span>margin per order, Tier-3 vs Tier-1</span></div><div class="kpi"><b>₹10.7–25k cr</b><span>Tier-2/3 opportunity per year</span></div><div class="kpi"><b>~20,500</b><span>dark stores needed on Tier-3 economics alone</span></div></div>
+        <figure class="chart-box reveal"><svg viewBox="0 0 560 100" role="img" aria-label="Bar chart" class="anim"><text x="0" y="27" font-size="13" fill="#5E5A55" font-family="Archivo, sans-serif">Tier-1</text><rect class="grow-x" style="--b:0" x="120" y="12" width="336.4" height="24" rx="2" fill="#F5B8C8" stroke="#1C1B1A"/><text class="pop" style="--b:0" x="466.4" y="29" font-size="15" fill="#1C1B1A" font-family="Anton, sans-serif">₹100</text><text x="0" y="73" font-size="13" fill="#5E5A55" font-family="Archivo, sans-serif">Tier-3</text><rect class="grow-x" style="--b:1" x="120" y="58" width="117.7" height="24" rx="2" fill="#F5B8C8" stroke="#1C1B1A"/><text class="pop" style="--b:1" x="247.7" y="75" font-size="15" fill="#1C1B1A" font-family="Anton, sans-serif">₹35</text></svg><figcaption>Modelled contribution margin per order (₹). Unit economics are simulated from stated assumptions; peer benchmarks use real filings.</figcaption></figure>
+        <ul class="impact-list reveal"><li>Tier-3 stores keep <strong>~₹35 per order vs ~₹100 in Tier-1</strong> — about a third of the cushion, despite cheaper rent.</li><li>Every simulated store clears break-even; the <strong>margin gap, not store viability</strong>, is the real constraint on scaling.</li><li>The opportunity is real at <strong>₹10,700–25,000 crore a year</strong>, but capturing it on Tier-3 economics alone would need ~20,500 dark stores.</li><li>Recommendation: <strong>Tier-2 density-led expansion</strong>, with a selective hub-and-spoke approach to Tier-3.</li></ul>
+        <div class="case-links reveal">
+          <a class="pill pill--blush" href="https://github.com/anishkasinha33/blinkit-tier23-expansion" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
+          <a class="pill" href="/contact.html">Discuss this project <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav class="next" aria-label="More projects">
+  <a href="/work/defi.html"><small>← Previous</small><strong>DeFi Liquidity Risk Monitor</strong></a>
+  <a href="/work/hdfc.html"><small>Next →</small><strong>HDFC Bank Valuation</strong></a>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Anishka Sinha · Mumbai, India · <a href="https://wa.me/918779760213" target="_blank" rel="noopener">+91 87797 60213</a></span>
+    <nav aria-label="Social">
+      <a href="https://linkedin.com/in/anishka-sinha-b93b08320" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/anishkasinha33" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:anishkasinha50432@gmail.com">Email</a>
+      <a href="/resume.pdf" download>Resume</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
