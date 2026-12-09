@@ -13,9 +13,18 @@ cards = cards.rstrip()
 if cards.endswith("</div>"):
     pass
 
-def head(title, desc):
+SITE = "https://anishkasinha.in"
+
+def head(title, desc, path=""):
     h = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", head_tpl)
     h = re.sub(r'<meta name="description" content=".*?" />', f'<meta name="description" content="{desc}" />', h)
+    url = SITE + "/" + re.sub(r"(index)?\.html$", "", path)
+    robots = '<meta name="robots" content="noindex" />\n' if path == "404.html" else ""
+    seo = (f'<!--seo:start-->\n<link rel="canonical" href="{url}" />\n{robots}<meta name="author" content="Anishka Sinha" />\n'
+           f'<meta property="og:type" content="website" />\n<meta property="og:site_name" content="Anishka Sinha" />\n'
+           f'<meta property="og:title" content="{title}" />\n<meta property="og:description" content="{desc}" />\n'
+           f'<meta property="og:url" content="{url}" />\n<meta name="twitter:card" content="summary" />\n<!--seo:end-->')
+    h = re.sub(r"<!--seo:start-->.*?<!--seo:end-->", lambda m: seo, h, flags=re.S)
     return h + "<body>\n"
 
 TOPBAR_L = '''  <div class="topbar">
@@ -32,7 +41,7 @@ def nav(current):
     return TOPBAR_L + f'    <nav class="nav" aria-label="Primary">\n{links}\n    </nav>\n' + TOPBAR_R
 
 def page(path, title, desc, current, body, hero_class="page-head", hero_inner=""):
-    html = head(title, desc)
+    html = head(title, desc, path)
     html += f'<header class="{hero_class}">\n{nav(current)}{hero_inner}</header>\n\n<main>\n{body}\n</main>\n\n{footer}'
     out = root / path
     out.parent.mkdir(parents=True, exist_ok=True)

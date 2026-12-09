@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.anishkasinha.in" }], "destination": "https://anishkasinha.in/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "anishka-sinha.vercel.app" }], "destination": "https://anishkasinha.in/:path*", "permanent": true }
+  ]
 }
