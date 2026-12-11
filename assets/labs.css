@@ -103,3 +103,14 @@ html.t-b { --hot: #FF7AA2; }
 .bx__cells a { transition: color .25s, background .25s; }
 .bx__cells a:hover { background: rgba(255,122,162,.06); }
 .cl { border-radius: 16px; }
+
+/* worm motion piece: full background of the contact band */
+.contact-band { position: relative; overflow: hidden; isolation: isolate; min-height: min(56vw, 720px); display: flex; align-items: center; }
+.contact-band > .wrap { position: relative; z-index: 2; width: 100%; }
+.worm { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.contact-band::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(18,16,17,.7) 0%, rgba(18,16,17,.4) 40%, rgba(18,16,17,0) 62%); }
+@media (max-width: 900px) {
+  .contact-band { min-height: 0; }
+  .contact-band::after { background: rgba(18,16,17,.55); }
+}

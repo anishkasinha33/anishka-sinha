@@ -1,0 +1,32 @@
+/* Spectrum background: everything above the contact section sits on the live gradient */
+html.t-b { background: #121011; }
+html.t-b body { background: transparent; }
+.spectrum { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; }
+html.no-spectrum body { background: radial-gradient(120% 90% at 70% 20%, #3a1626 0%, #1c0f15 45%, #121011 80%) fixed; }
+/* a soft veil keeps text readable while the colour still glows through */
+html.t-b body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(140% 100% at 50% 40%, rgba(18,16,17,.05) 0%, rgba(18,16,17,.35) 100%); }
+
+/* open up the sections above the contact band */
+html.t-b .lab, html.t-b .cert-feature, html.t-b .section, html.t-b .skills-section { background: transparent; }
+html.t-b .impact { background: rgba(18,16,17,.28); }
+html.t-b .lab__fade { background: none; }
+html.t-b .lab__stage { -webkit-mask-image: linear-gradient(transparent 0%, #000 22%, #000 62%, transparent 92%);
+  mask-image: linear-gradient(transparent 0%, #000 22%, #000 62%, transparent 92%); }
+html.t-b .bx { background: rgba(18,16,17,.42); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom-color: rgba(255,255,255,.08); }
+html.t-b .bx > * { border-right-color: rgba(255,255,255,.08); }
+
+/* frosted-glass cards so content stays crisp over the colour */
+html.t-b .card, html.t-b .cert-card, html.t-b .banner, html.t-b .skillcat {
+  background: rgba(24,20,21,.62) !important; -webkit-backdrop-filter: blur(22px) saturate(1.15); backdrop-filter: blur(22px) saturate(1.15);
+  border-color: rgba(255,255,255,.09) !important; }
+
+/* the contact section and footer stay solid: the spectrum stops above them */
+html.t-b .contact-band, html.t-b footer { background: transparent; position: relative; }
+/* soft hand-off into the solid contact section */
+html.t-b .about-home { background: transparent; }
+
+/* worm roams the whole page: fixed layer above the spectrum, behind all content */
+.worm--page { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; z-index: -1 !important; pointer-events: none; }
+html.t-b .contact-band::after { display: none; }
