@@ -24,6 +24,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Dancing+Script:wght@500;600&family=Archivo:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Space+Grotesk:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/themes.css" />
+<link rel="stylesheet" href="/assets/labs.css" />
+<script src="/assets/themes.js"></script>
 <script>
   /* Intro loader plays once per visit (skipped for reduced-motion users) */
   try {
@@ -34,10 +38,31 @@
   } catch (e) {}
 </script>
 </head>
-<body>
+<body class="lab-page">
 
 <!-- ================= HERO ================= -->
 <header class="hero">
+  <div class="bx">
+    <nav class="bx__cells" aria-label="Primary">
+      <a href="/" aria-current="page">Home</a><a href="/about.html">About</a><a href="/work.html">Work</a><a href="/contact.html">Contact</a>
+    </nav>
+    <div class="bx__tag">Business + Data + Insight</div>
+    <a class="bx__logo" href="/" aria-label="Anishka Sinha, home"><span>Anishka<em>Sinha</em></span></a>
+    <div class="bx__tag">Turning Data Into Decisions</div>
+    <div class="bx__right">
+      <div class="bx__cells"><a href="https://linkedin.com/in/anishka-sinha-b93b08320" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/anishkasinha33" target="_blank" rel="noopener">GitHub</a></div>
+      <a class="bx__hire" href="/contact.html">Hire Me</a>
+    </div>
+  </div>
+  <section class="lab" aria-label="Explore my work: drag the grid">
+    <div class="lab__stage"><div class="lab__plane"><div class="lab__world"><div class="lab__lines"></div></div></div></div>
+    <div class="lab__fade"></div>
+    <span class="lab__xy lab__xy--l">0.000000</span><span class="lab__xy lab__xy--r">0.000000</span>
+    <div class="lab__hint"><h1>Business &amp; Data <em>Analyst</em></h1><p>Mumbai · open to roles · drag to explore</p></div>
+    <div class="lab__ticker" aria-hidden="true"><div><span>Now open to analyst internships · SQL · Python · Power BI · Excel · Google certified ·</span><span>Now open to analyst internships · SQL · Python · Power BI · Excel · Google certified ·</span></div></div>
+    <span class="lab__drag">← Drag →</span>
+    <div class="lab__intro" aria-hidden="true"><span>Anishka <em>Sinha</em></span></div>
+  </section>
   <div class="topbar">
     <a class="brand" href="/" aria-label="Anishka Sinha, home">Anishka Sinha<span>.</span></a>
     <span class="topbar__status"><i></i>Business &amp; Data Analyst · Mumbai · <b>open to roles</b></span>
@@ -54,12 +79,12 @@
     <div class="hero__grid">
       <div class="hero__left">
         <p class="bracket fade-in" style="--delay:.1s">Business &amp; Data Analyst · Mumbai, IN</p>
-        <h1 class="hero__title">
+        <h2 class="hero__title">
           <span class="line"><span style="--i:0">Let's <em class="script" style="--i:0">turn</em></span></span>
           <span class="line"><span style="--i:1">messy data</span></span>
           <span class="line"><span style="--i:2"><em class="script" style="--i:2">into</em> decisions</span></span>
           <span class="line"><span style="--i:3">that move the needle</span></span>
-        </h1>
+        </h2>
       </div>
       <div class="hero__right fade-in" style="--delay:.9s">
         <p class="hero__intro">I turn messy data into clear recommendations, in SQL, Python and Power BI, and I present them with confidence.</p>
@@ -548,5 +573,6 @@
 </footer>
 
 <script src="/assets/main.js" defer></script>
+<script src="/assets/labs.js" defer></script>
 </body>
 </html>

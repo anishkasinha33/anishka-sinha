@@ -5,7 +5,7 @@ import re, sys, pathlib
 root = pathlib.Path(sys.argv[1])
 index = (root / "index.html").read_text(encoding="utf-8")
 
-head_tpl = index.split("<body>")[0]
+head_tpl = re.split(r"<body[^>]*>", index)[0]
 footer = index[index.index("<footer>"):]
 _c = index.index('<div class="cards" data-stagger>')
 cards = index[_c:index.index(chr(10) + '  </div>' + chr(10) + '</section>', _c)]
